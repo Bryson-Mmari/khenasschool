@@ -198,16 +198,11 @@ img {
     gap: 12px;
 }
 
-.logo-icon {
+.logo-img {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    font-size: 24px;
+    object-fit: contain;
+    border-radius: 8px;
 }
 
 .logo-text {
@@ -1429,8 +1424,11 @@ img {
     margin-bottom: 20px;
 }
 
-.footer-logo .logo-icon {
-    background: var(--primary-gold);
+.footer-logo .logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 6px;
 }
 
 .footer-logo .logo-text {
