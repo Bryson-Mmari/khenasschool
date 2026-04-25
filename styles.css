@@ -617,20 +617,49 @@ img {
     margin: 0 auto 20px;
 }
 
-.principal-signature {
-    margin-top: 30px;
+.principals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-top: 20px;
 }
 
-.principal-name {
+.principal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.principal-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--primary-gold);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-lg);
+}
+
+.principal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.principal-card-name {
     font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 700;
-    color: var(--primary-gold);
+    color: var(--white);
+    margin-bottom: 5px;
 }
 
-.principal-title {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.7);
+.principal-card-title {
+    font-size: 16px;
+    color: var(--primary-gold);
+    font-weight: 600;
 }
 
 /* ========================================
@@ -1686,6 +1715,16 @@ img {
     
     .principal-section {
         padding: 30px;
+    }
+    
+    .principals-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .principal-image {
+        width: 120px;
+        height: 120px;
     }
     
     .schedule-row {
