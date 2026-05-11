@@ -294,7 +294,7 @@ img {
 .hero-bg {
     position: absolute;
     inset: 0;
-    background: url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1920&h=1080&fit=crop') center/cover;
+    background: url('images/1.0.png') center/cover;
     opacity: 0.15;
 }
 
