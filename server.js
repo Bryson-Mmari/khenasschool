@@ -20,6 +20,11 @@ const pool = new Pool({
 
 app.use(cors());
 app.use(bodyParser.json());
+
+// Serve static frontend files (HTML, CSS, JS)
+app.use(express.static(path.join(__dirname, '.')));
+
+// Specific route for uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Multer storage config

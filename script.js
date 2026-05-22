@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScroll();
 });
 
-const API_URL = 'http://localhost:3000/api';
-const SERVER_URL = 'http://localhost:3000';
+const API_URL = '/api';
+const SERVER_URL = ''; // Empty string means use the current domain
 
 async function initDynamicContent() {
     try {
