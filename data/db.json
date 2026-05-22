@@ -1,0 +1,23 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Annual Sports Day",
+      "description": "A fun-filled day of sports and physical activities for all students.",
+      "date": "2026-04-15",
+      "image": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 2,
+      "title": "Art Exhibition",
+      "description": "Showcasing the creative works of our talented young artists.",
+      "date": "2026-05-20",
+      "image": "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=400&h=250&fit=crop"
+    }
+  ],
+  "gallery": [
+    { "id": 1, "url": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&h=300&fit=crop", "alt": "Classroom" },
+    { "id": 2, "url": "https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=400&h=300&fit=crop", "alt": "Playground" },
+    { "id": 3, "url": "https://images.unsplash.com/photo-1560785496-3c9d27877182?w=400&h=300&fit=crop", "alt": "Art Class" }
+  ]
+}

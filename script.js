@@ -8,9 +8,95 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavigation();
     initScrollEffects();
     initFormValidation();
-    initGallery();
+    // initGallery(); // Replaced by dynamic gallery
+    initDynamicContent();
     initSmoothScroll();
 });
+
+const API_URL = 'http://localhost:3000/api';
+const SERVER_URL = 'http://localhost:3000';
+
+async function initDynamicContent() {
+    try {
+        const res = await fetch(`${API_URL}/data`);
+        const data = await res.json();
+        
+        loadDynamicEvents(data.events);
+        loadDynamicGallery(data.gallery);
+    } catch (err) {
+        console.error('Failed to load dynamic content:', err);
+    }
+}
+
+function loadDynamicEvents(events) {
+    const newsGrid = document.querySelector('.news-grid');
+    if (!newsGrid) return;
+
+    newsGrid.innerHTML = events.map(event => `
+        <article class="news-card">
+            <div class="news-image">
+                <img src="${event.image.startsWith('http') ? event.image : SERVER_URL + event.image}" alt="${event.title}">
+                <span class="news-date">${new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+            </div>
+            <div class="news-content">
+                <h3>${event.title}</h3>
+                <p>${event.description}</p>
+                <a href="#" class="btn-text">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </article>
+    `).join('');
+}
+
+function loadDynamicGallery(gallery) {
+    const galleryGrid = document.querySelector('.gallery-grid');
+    if (!galleryGrid) return;
+
+    galleryGrid.innerHTML = gallery.map(item => `
+        <div class="gallery-item" onclick="openLightbox('${item.url.startsWith('http') ? item.url : SERVER_URL + item.url}')">
+            <img src="${item.url.startsWith('http') ? item.url : SERVER_URL + item.url}" alt="${item.alt}">
+            <div class="gallery-overlay">
+                <i class="fas fa-search-plus"></i>
+            </div>
+        </div>
+    `).join('');
+    
+    // Re-initialize lightbox since items were added dynamically
+    initLightbox();
+}
+
+function initLightbox() {
+    // Check if lightbox already exists
+    if (document.getElementById('lightbox')) return;
+
+    const lightbox = document.createElement('div');
+    lightbox.id = 'lightbox';
+    lightbox.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.9); display: none; align-items: center;
+        justify-content: center; z-index: 9999; cursor: pointer;
+    `;
+    
+    const lightboxImg = document.createElement('img');
+    lightboxImg.style.cssText = `max-width: 90%; max-height: 90%; border-radius: 8px;`;
+    
+    const closeBtn = document.createElement('button');
+    closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+    closeBtn.style.cssText = `
+        position: absolute; top: 20px; right: 20px; background: none;
+        border: none; color: white; font-size: 32px; cursor: pointer;
+    `;
+    
+    lightbox.appendChild(lightboxImg);
+    lightbox.appendChild(closeBtn);
+    document.body.appendChild(lightbox);
+
+    lightbox.addEventListener('click', () => lightbox.style.display = 'none');
+
+    window.openLightbox = function(src) {
+        lightboxImg.src = src;
+        lightbox.style.display = 'flex';
+    };
+}
 
 /* ========================================
    Navigation
