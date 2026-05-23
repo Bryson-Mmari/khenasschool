@@ -191,18 +191,32 @@
         document.getElementById('event-form').onsubmit = async (e) => {
             e.preventDefault();
             const formData = new FormData(e.target);
-            await authFetch(`${API_URL}/events?type=events`, { method: 'POST', body: formData });
-            e.target.reset();
-            loadData();
+            const res = await authFetch(`${API_URL}/events?type=events`, { method: 'POST', body: formData });
+            
+            if (res.ok) {
+                alert('Event added successfully!');
+                e.target.reset();
+                loadData();
+            } else {
+                const err = await res.json();
+                alert('Error: ' + (err.error || 'Failed to add event'));
+            }
         };
 
         // Add Gallery
         document.getElementById('gallery-form').onsubmit = async (e) => {
             e.preventDefault();
             const formData = new FormData(e.target);
-            await authFetch(`${API_URL}/gallery?type=gallery`, { method: 'POST', body: formData });
-            e.target.reset();
-            loadData();
+            const res = await authFetch(`${API_URL}/gallery?type=gallery`, { method: 'POST', body: formData });
+            
+            if (res.ok) {
+                alert('Image added to gallery!');
+                e.target.reset();
+                loadData();
+            } else {
+                const err = await res.json();
+                alert('Error: ' + (err.error || 'Failed to add to gallery'));
+            }
         };
 
         // Delete functions

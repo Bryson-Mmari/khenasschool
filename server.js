@@ -14,8 +14,17 @@ const PORT = process.env.PORT || 3000;
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: {
-        rejectUnauthorized: false // Required for Render/ElephantSQL
+        rejectUnauthorized: false
     }
+});
+
+// Test DB Connection
+pool.connect((err, client, release) => {
+    if (err) {
+        return console.error('Error acquiring client', err.stack);
+    }
+    console.log('Successfully connected to PostgreSQL');
+    release();
 });
 
 app.use(cors());
